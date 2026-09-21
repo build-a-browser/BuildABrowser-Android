@@ -1,6 +1,28 @@
+import com.github.jk1.license.render.TextReportRenderer
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.github.jk1.dependency-license-report") version "3.1.4"
+}
+
+val licenseDir = layout.buildDirectory.dir("generated/licenses")
+
+licenseReport {
+    outputDir = licenseDir.get().asFile.absolutePath
+    renderers = arrayOf(TextReportRenderer("licenses.txt"))
+}
+
+tasks.named("preBuild") {
+    dependsOn("generateLicenseReport")
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addStaticSourceDirectory(
+            licenseDir.get().asFile.absolutePath
+        )
+    }
 }
 
 android {
@@ -19,6 +41,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     buildTypes {
@@ -45,9 +69,30 @@ android {
 
     packaging {
         resources {
-            pickFirsts.add("META-INF/licenses/WHATWG.txt")
+            merges += "META-INF/LICENSE*"
+            pickFirsts += "META-INF/licenses/**"
         }
     }
+
+    signingConfigs {
+        create("release") {
+            val storeFilePath = project.findProperty("BAB_RELEASE_STORE_FILE") as? String
+            if (storeFilePath != null) {
+                storeFile = file(storeFilePath)
+                storePassword = project.findProperty("BAB_RELEASE_STORE_PASSWORD") as? String
+                keyAlias = project.findProperty("BAB_RELEASE_KEY_ALIAS") as? String
+                keyPassword = project.findProperty("BAB_RELEASE_KEY_PASSWORD") as? String
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
 }
 
 dependencies {

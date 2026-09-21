@@ -3,8 +3,11 @@ package net.buildabrowser.babbrowser.embedding.android
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import net.buildabrowser.babbrowser.a11y.core.noop.NoOpA11YProvider
 import net.buildabrowser.babbrowser.cookies.stores.InMemoryCookieStore
 import net.buildabrowser.babbrowser.embedding.android.network.imp.BasicUAChooserImp
 import net.buildabrowser.babbrowser.embedding.android.network.imp.FetchBackendImp
@@ -50,6 +53,7 @@ object AndroidEmbedding {
             .setFetchBackend(fetchBackend)
             .setFetchPolicy(object : FetchPolicy {})
             .setCookieStore(cookieStore)
+            .setA11YProvider(NoOpA11YProvider())
             .setUAChooser(uaChooser)
             .setThreadGroupSupplier(Executors::newWorkStealingPool)
             .setPainter(painter)
@@ -65,16 +69,18 @@ object AndroidEmbedding {
 
 @Composable
 fun EmbedFrame(
-    context: Context,
     url: String,
     modifier: Modifier
 ) {
+    val context = LocalContext.current
     val frame = remember {
         val renderingEngine = AndroidEmbedding.createRenderingEngine(context)
         val frame = renderingEngine.createFrame()
         frame.navigate(URI(url))
         frame
     }
+
+    DisposableEffect(Unit) { onDispose { frame.close() } }
 
     val frameGUI = FrameGUI(frame)
     return frameGUI.FrameComponent(modifier)

@@ -38,7 +38,6 @@ class FrameGUI(val frame: Frame) {
         override fun paint(canvas: PaintCanvas) {
             val transformOptions = RendererTransformOptions(scaling, scaling)
             frame.renderer.resize(width.toInt(), height.toInt(), transformOptions)
-            LoggerFactory.getLogger(javaClass).info("Scaling {}", scaling)
             canvas.withPaint({ it.color = 0xFFFFFFFF.toInt() }) {
                 it.drawBox(0f, 0f, width, height)
             }

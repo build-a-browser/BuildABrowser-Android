@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.0"
+agp = "9.4.1"
 coreKtx = "1.19.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
@@ -18,7 +18,7 @@ t2003LoggerImpl = "1.0.2"
 runtime = "1.12.1"
 ui = "1.12.1"
 foundation = "1.12.1"
-renderer="5231d5e545"
+renderer="0.1.0"
 
 [libraries]
 renderer = { module = "com.github.BuildABrowser.BuildABrowser:Renderer", version.ref="renderer" }
