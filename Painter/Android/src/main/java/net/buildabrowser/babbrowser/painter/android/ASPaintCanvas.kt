@@ -162,12 +162,15 @@ class ASPaintCanvas(private val canvas: Canvas) : PaintCanvas {
         // TODO: TEMPHACK to fix small repeating textures
         val isTinyPattern = image.width() <= 8 || image.height() <= 8
         val oldIsFilterBitmap = rawPaint.isFilterBitmap
+        val oldIsAntiAlias = rawPaint.isAntiAlias
         rawPaint.isFilterBitmap = !isTinyPattern
+        rawPaint.isAntiAlias = !isTinyPattern
 
         val rect = RectF(x, y, x + w, y + h)
         canvas.drawBitmap(image.bitmap, null, rect, rawPaint)
 
         rawPaint.isFilterBitmap = oldIsFilterBitmap
+        rawPaint.isAntiAlias = oldIsAntiAlias
     }
 
     override fun drawBitMap(
@@ -189,7 +192,6 @@ class ASPaintCanvas(private val canvas: Canvas) : PaintCanvas {
         rawPaint.color = paint.color
         rawPaint.style = if (paint.filled) AndroidPaint.Style.FILL else AndroidPaint.Style.STROKE
         rawPaint.strokeWidth = paint.strokeSize
-        rawPaint.isAntiAlias = false
         this.currentFont = paint.font
     }
 

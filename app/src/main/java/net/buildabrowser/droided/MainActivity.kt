@@ -21,10 +21,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Modifier
+import net.buildabrowser.babbrowser.embedding.android.AndroidEmbedding.configure
 import net.buildabrowser.babbrowser.embedding.android.AndroidEmbedding.createRenderingEngine
 import net.buildabrowser.babbrowser.embedding.android.ui.component.FrameGUI
 import net.buildabrowser.babbrowser.renderer.RenderingEngine
+import net.buildabrowser.babbrowser.renderer.RenderingEngineBuilder
 import net.buildabrowser.babbrowser.renderer.uistate.Frame
+import net.buildabrowser.droided.network.imp.UAChooserImp
 import net.buildabrowser.droided.ui.component.BrowserChrome
 import net.buildabrowser.droided.ui.theme.BuildABrowserDroidedTheme
 import java.net.URI
@@ -49,7 +52,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Browser(activity: Activity, modifier: Modifier = Modifier) {
-    val engine = remember { createRenderingEngine(activity) }
+    val engine = remember {
+        val builder = RenderingEngineBuilder.create()
+        configure(builder, activity)
+        builder.setUAChooser(UAChooserImp())
+        builder.build()
+    }
 
     val frames: SnapshotStateMap<UUID, Frame> = remember { mutableStateMapOf() }
     val frameGUIs: SnapshotStateMap<UUID, FrameGUI> = remember { mutableStateMapOf() }

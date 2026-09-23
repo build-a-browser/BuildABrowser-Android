@@ -5,7 +5,7 @@ object BrowserVersion {
     const val NAME_SHORT: String = "BABBrowser"
     const val MAJOR_VERSION: Int = 0
     const val MINOR_VERSION: Int = 1
-    const val PATCH_VERSION: Int = 0
+    const val PATCH_VERSION: Int = 1
 
     fun asVersionString(): String {
         return "$NAME v$MAJOR_VERSION.$MINOR_VERSION.$PATCH_VERSION"

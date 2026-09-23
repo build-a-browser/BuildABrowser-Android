@@ -50,7 +50,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "net.buildabrowser.BuildABrowser"
             artifactId = "PainterAndroid"
-            version = "0.1.0"
+            version = "0.1.1"
 
             afterEvaluate {
                 from(components["release"])
